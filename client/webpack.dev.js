@@ -31,6 +31,8 @@
  */
 
 import Dns from "node:dns";
+import Net from "node:net";
+import { pipeline } from "node:stream";
 
 import Webpack from "webpack";
 import { merge } from "webpack-merge";
@@ -50,6 +52,7 @@ export default merge({}, common, {
         hot: true,
         host: process.env.DEV_SERVER_HOST || "127.0.0.1",
         port: Pkg.webpackPort,
+        onListening: relayIpv6Loopback,
         devMiddleware: {
             publicPath: ""
         },
@@ -101,3 +104,20 @@ export default merge({}, common, {
         new ReactRefreshWebpackPlugin()
     ]
 });
+
+function relayIpv6Loopback(devServer) {
+    const { host, port } = devServer.options;
+    if (host !== "127.0.0.1") {
+        return;
+    }
+    const relay = Net.createServer((client) => {
+        // pipeline destroys both sockets on any end, close or error
+        pipeline(client, Net.connect(port, host), client, () => {});
+    })
+        .on("error", (error) =>
+            devServer.logger.warn(`Cannot listen on [::1]:${port} (${error.code}), use http://127.0.0.1:${port}`)
+        )
+        .listen(port, "::1");
+    // Stop relaying when the dev server stops, so the relay does not keep the process alive
+    devServer.server.on("close", () => relay.close());
+}
