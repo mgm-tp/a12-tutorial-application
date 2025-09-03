@@ -1,6 +1,7 @@
 # This is a Gradle generated file for dependency locking.
 # Manual edits can break the build and are not advised.
 # This file is expected to be part of source control.
+# To regenerate this file, run: ./gradlew :server:app:dependencies --write-locks
 biz.aQute.bnd:biz.aQute.bnd.annotation:7.1.0=compileClasspath,testCompileClasspath
 ch.qos.logback:logback-classic:1.5.38=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 ch.qos.logback:logback-core:1.5.38=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
@@ -155,6 +156,12 @@ com.mgmtp.a12.uaa:uaa-rest-client:10.1.1=compileClasspath,developmentOnly,produc
 com.mgmtp.a12.utils:utils-rest-server-connector-spring-boot-autoconfigure:9.0.4=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 com.mgmtp.a12.utils:utils-rest-server-connector:9.0.4=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 com.mgmtp.a12.utils:utils-server-connector-api:9.0.4=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.mgmtp.a12.workflows:workflows-engine-rest-client:13.1.2=compileClasspath,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.mgmtp.a12.workflows:workflows-extension-client:13.1.2=compileClasspath,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.mgmtp.a12.workflows:workflows-extension:13.1.2=compileClasspath,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.mgmtp.a12.workflows:workflows-shared-constants:13.1.2=compileClasspath,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.mgmtp.a12.workflows:workflows-shared-dtos:13.1.2=compileClasspath,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+com.mgmtp.a12.workflows:workflows-shared-logging:13.1.2=compileClasspath,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 com.networknt:json-schema-validator:3.0.0=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 com.nimbusds:content-type:2.3=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 com.nimbusds:lang-tag:1.7=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
@@ -415,6 +422,9 @@ org.javers:javers-core:7.7.0=compileClasspath,developmentOnly,productionRuntimeC
 org.jboss.logging:jboss-logging:3.6.3.Final=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 org.jboss.threads:jboss-threads:3.9.2=productionRuntimeClasspath,runtimeClasspath,testRuntimeClasspath
 org.jdom:jdom2:2.0.6.1=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+org.jetbrains.kotlin:kotlin-reflect:2.3.21=compileClasspath,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+org.jetbrains.kotlin:kotlin-stdlib:2.3.21=compileClasspath,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+org.jetbrains:annotations:26.0.2=compileClasspath,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 org.jgroups:jgroups:5.5.5.Final=productionRuntimeClasspath,runtimeClasspath,testRuntimeClasspath
 org.json:json:20260719=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 org.jsoup:jsoup:1.22.2=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
@@ -562,6 +572,7 @@ tools.jackson.dataformat:jackson-dataformat-properties:3.2.4=compileClasspath,de
 tools.jackson.dataformat:jackson-dataformat-smile:3.2.4=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 tools.jackson.dataformat:jackson-dataformat-xml:3.2.4=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 tools.jackson.dataformat:jackson-dataformat-yaml:3.2.4=compileClasspath,developmentOnly,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+tools.jackson.module:jackson-module-kotlin:3.2.4=compileClasspath,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 tools.jackson:jackson-bom:3.2.4=compileClasspath,developmentOnly,generatedTypingsCompileClasspath,generatedTypingsRuntimeClasspath,productionRuntimeClasspath,runTypedAccessorGeneratorConfig,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
 xml-apis:xml-apis-ext:1.3.04=developmentOnly,productionRuntimeClasspath,runtimeClasspath,testRuntimeClasspath
 xml-apis:xml-apis:1.4.01=developmentOnly,productionRuntimeClasspath,runtimeClasspath,testRuntimeClasspath

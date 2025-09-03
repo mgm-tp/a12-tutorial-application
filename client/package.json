@@ -50,6 +50,7 @@
     "@com.mgmtp.a12.utils/utils-localization-react": "8.1.0",
     "@com.mgmtp.a12.utils/utils-logging": "7.1.0",
     "@com.mgmtp.a12.widgets/widgets-core": "39.1.0",
+    "@com.mgmtp.a12.workflows/workflows-core": "13.1.2",
     "@redux-devtools/extension": "4.0.0",
     "date-fns": "^4.1.0",
     "oidc-client-ts": "^2.4.0",

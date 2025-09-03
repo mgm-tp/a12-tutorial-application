@@ -37,3 +37,6 @@ gradle-app.setting
 !licenses/*.txt
 .DS_Store
 /server/postgres/
+
+# CIB 7 file database
+**/cib7.h2*.db

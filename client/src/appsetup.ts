@@ -58,6 +58,7 @@ import { withContentEngine } from "@com.mgmtp.a12.contentengine/contentengine-co
 import { DefaultElementLibrary } from "@com.mgmtp.a12.contentengine/contentengine-default-element-library";
 import { withUaa } from "@com.mgmtp.a12.uaa/uaa-authentication-a12-client";
 import { withPrint } from "@com.mgmtp.a12.print/print-integration";
+import { withWorkflows, WorkflowsFactories } from "@com.mgmtp.a12.workflows/workflows-core";
 
 import { registerModulesOnSetModelGraphMiddleware, unregisterModulesOnLogoutMiddleware } from "./modules";
 import { isProduction } from "./config";
@@ -77,6 +78,9 @@ export function setup() {
         print: {
             showLoadingIndicatorDuringPrint: true,
             validateAndSaveBeforePrint: true
+        },
+        overviewEngine: {
+            dataLoader: WorkflowsFactories.createDataLoader()
         },
         formEngine: {
             sagas: {
@@ -117,7 +121,8 @@ export function setup() {
             withCRUD,
             withTreeEngine,
             withContentEngine,
-            withPlatformModelLoader
+            withPlatformModelLoader,
+            withWorkflows
         ),
 
         combineFeatures(withPrint, withLocalization, withNotifications, withUaa, withDirtyHandling, withDeepLinking),
