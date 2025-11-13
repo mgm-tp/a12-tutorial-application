@@ -41,7 +41,8 @@ import {
     ModelActions,
     type A12ApplicationConfig,
     combineFeatures,
-    addWrapper
+    addWrapper,
+    addDataHandlers
 } from "@com.mgmtp.a12.client/client-core";
 import { withPlatformModelLoader } from "@com.mgmtp.a12.client/client-core/modelLoader";
 import { withDirtyHandling } from "@com.mgmtp.a12.client/client-core/dirtyHandling";
@@ -67,6 +68,7 @@ import { enginesViewMap } from "./app/EnginesViewMap";
 import { CustomApplicationFrameLayout } from "./app/LayoutProvider";
 import { DEFAULT_TRANSLATIONS, supportedLocales, getDateTimeResource } from "./localization";
 import { AuthBarrier } from "./app/AuthBarrier";
+import { PieChartDataLoader } from "./modules/dashboard/data/PieChartDataLoader";
 
 export function setup() {
     const initialConfig: A12ApplicationConfig = {
@@ -133,7 +135,8 @@ export function setup() {
 
         combineFeatures(
             addAdditionalMiddlewares(registerModulesOnSetModelGraphMiddleware, unregisterModulesOnLogoutMiddleware),
-            addCustomSagas(LoadModelGraphSaga)
+            addCustomSagas(LoadModelGraphSaga),
+            addDataHandlers(new PieChartDataLoader())
         )
     )(initialConfig);
 
