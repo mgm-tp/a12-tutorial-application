@@ -1,9 +1,9 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="init app start (local-db)" type="Application" factoryName="Application">
-    <option name="MAIN_CLASS_NAME" value="com.mgmtp.a12.template.server.init.ProjectTemplateInitApplication" />
-    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=local-db-env" />
+    <option name="MAIN_CLASS_NAME" value="com.mgmtp.a12.tutorial.server.init.TutorialInitApplication" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=local-db-env,init-data" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/server/init" />
-    <module name="your-project-name.server.init.main" />
+    <module name="a12-tutorial-application.server.init.main" />
     <option name="SHORTEN_COMMAND_LINE" value="ARGS_FILE" />
     <method v="2">
       <option name="Make" enabled="true" />

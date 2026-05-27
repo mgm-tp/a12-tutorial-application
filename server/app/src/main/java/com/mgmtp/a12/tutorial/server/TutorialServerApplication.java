@@ -30,15 +30,15 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-package com.mgmtp.a12.template.server;
+package com.mgmtp.a12.tutorial.server;
 
 import com.mgmtp.a12.dataservices.DataServicesApplication;
 import org.springframework.boot.SpringApplication;
 
 @DataServicesApplication(scanBasePackages = {DataServicesApplication.DATASERVICES_BASE_PACKAGE,
-        "com.mgmtp.a12.template.server", "com.mgmtp.a12.rmc"})
-public class ProjectTemplateServerApplication {
+        "com.mgmtp.a12.tutorial.server", "com.mgmtp.a12.rmc"})
+public class TutorialServerApplication {
     public static void main(String[] args) {
-        SpringApplication.run(ProjectTemplateServerApplication.class, args);
+        SpringApplication.run(TutorialServerApplication.class, args);
     }
 }
