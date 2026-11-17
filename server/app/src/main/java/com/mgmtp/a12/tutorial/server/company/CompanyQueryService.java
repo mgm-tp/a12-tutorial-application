@@ -32,16 +32,34 @@
 
 package com.mgmtp.a12.tutorial.server.company;
 
+import com.mgmtp.a12.dataservices.document.DataServicesDocument;
+import com.mgmtp.a12.dataservices.document.DocumentReference;
 import com.mgmtp.a12.dataservices.document.persistence.IDocumentRepository;
+import com.mgmtp.a12.dataservices.query.DocumentTreeResult;
+import com.mgmtp.a12.dataservices.query.Paging;
 import com.mgmtp.a12.dataservices.query.QueryService;
+import com.mgmtp.a12.dataservices.query.constraint.matching.ExactMatchOperator;
+import com.mgmtp.a12.dataservices.query.constraint.matching.HasOperator;
+import com.mgmtp.a12.dataservices.query.fields.ProjectionField;
+import com.mgmtp.a12.dataservices.query.fields.aggregation.AggregationProjector;
+import com.mgmtp.a12.dataservices.query.fields.aggregation.function.Count;
+import com.mgmtp.a12.dataservices.query.topology.QueryRoot;
 import com.mgmtp.a12.tutorial.server.typings.views.Contact_Dc;
 import com.mgmtp.a12.tutorial.server.typings.views._contact_dc._contact.PersonalData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.JsonNode;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+
+import static com.mgmtp.a12.tutorial.server.utils.Constants.COMPANY_CONTACT_RELATIONSHIP_MODEL;
+import static com.mgmtp.a12.tutorial.server.utils.Constants.COMPANY_NAME_PATH;
+import static com.mgmtp.a12.tutorial.server.utils.Constants.COMPANY_ROLE;
+import static com.mgmtp.a12.tutorial.server.utils.Constants.CONTACT_MODEL_NAME;
+import static com.mgmtp.a12.tutorial.server.utils.Constants.CONTACT_PERSONALDATA_CUSTOMER_TYPE_PATH;
+import static java.util.stream.Collectors.toMap;
 
 @Component
 @RequiredArgsConstructor
@@ -57,8 +75,22 @@ public class CompanyQueryService {
      * @return a list of {@link CompanyContact} objects of the contacts linked to the company.
      */
     public List<CompanyContact> getContacts(String companyName) {
-        // TODO: query the contacts linked to the company and map them to CompanyContact objects
-        return List.of();
+        QueryRoot queryRoot = QueryRoot.builder()
+                .targetDocumentModel(CONTACT_MODEL_NAME)
+                .projectionName("document")
+                .constraint(createCompanyConstraint(companyName))
+                .paging(new Paging(0, 100))
+                .build();
+        List<DocumentReference> documentReferences = queryService.query(queryRoot, null).getContent().stream()
+                .map(DocumentTreeResult.class::cast)
+                .map(DocumentTreeResult::getDocRef)
+                .toList();
+
+        return documentRepository.findDocumentsByDocRefs(documentReferences).stream()
+                .map(DataServicesDocument::getKernelDocument)
+                .map(Contact_Dc::_viewOf)
+                .map(this::mapToCompanyContact)
+                .toList();
     }
 
     /**
@@ -68,8 +100,46 @@ public class CompanyQueryService {
      * @return the number of contacts per customer type (e.g., {"vip": 1, "lead": 2}).
      */
     public Map<String, Long> countContactsByCustomerType(String companyName) {
-        // TODO: count the contacts linked to the company, grouped by their customer type
-        return Map.of();
+        QueryRoot queryRoot = QueryRoot.builder()
+                .targetDocumentModel(CONTACT_MODEL_NAME)
+                .projectionName("document")
+                .constraint(createCompanyConstraint(companyName))
+                .aggregation(AggregationProjector.builder()
+                        .groupingField(ProjectionField.builder()
+                                .field(CONTACT_PERSONALDATA_CUSTOMER_TYPE_PATH)
+                                .build())
+                        .aggregation(Count.builder()
+                                .field(CONTACT_PERSONALDATA_CUSTOMER_TYPE_PATH)
+                                .build())
+                        .build())
+                .paging(new Paging(0, 100))
+                .build();
+
+        // every result is one group: a generated document with the grouping value and the count, e.g. ["lead", 2]
+        return queryService.query(queryRoot, null).getContent().stream()
+                .map(DocumentTreeResult.class::cast)
+                .map(DocumentTreeResult::getDocument)
+                .collect(toMap(
+                        (JsonNode group) -> group.get(0).asString(),
+                        (JsonNode group) -> group.get(1).asLong()
+                ));
+    }
+
+    /**
+     * Creates a has-operator that matches the contacts linked to the company with the given name.
+     *
+     * @param companyName the name of the company.
+     * @return the operator with the given company name.
+     */
+    private HasOperator createCompanyConstraint(String companyName) {
+        return HasOperator.builder()
+                .relationshipModel(COMPANY_CONTACT_RELATIONSHIP_MODEL)
+                .targetRole(COMPANY_ROLE)
+                .constraint(ExactMatchOperator.builder()
+                        .field(COMPANY_NAME_PATH)
+                        .value(companyName)
+                        .build())
+                .build();
     }
 
     /**
