@@ -136,6 +136,7 @@
       {
         "id": "screen1",
         "name": "Screen1",
+        "initiallyFocusedElementId": "control-8f102",
         "screenElements": [
           {
             "type": "MultiColumnSection",

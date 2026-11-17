@@ -42,7 +42,8 @@ import {
     type A12ApplicationConfig,
     combineFeatures,
     addWrapper,
-    addDataHandlers
+    addDataHandlers,
+    addProgressIndicator
 } from "@com.mgmtp.a12.client/client-core";
 import { withPlatformModelLoader } from "@com.mgmtp.a12.client/client-core/modelLoader";
 import { withDirtyHandling } from "@com.mgmtp.a12.client/client-core/dirtyHandling";
@@ -71,6 +72,8 @@ import { AuthBarrier } from "./app/AuthBarrier";
 import { PieChartDataLoader } from "./modules/dashboard/data/PieChartDataLoader";
 import { ReloadMiddleware } from "./middlewares/reloadMiddleware";
 import { ReloadNotificationSaga } from "./sagas/reloadNotificationSaga";
+import { FocusHandlingSaga } from "./focus/focusHandlingSaga";
+import { FocusingProgressIndicator } from "./focus/FocusingProgressIndicator";
 
 export function setup() {
     const initialConfig: A12ApplicationConfig = {
@@ -141,8 +144,9 @@ export function setup() {
                 registerModulesOnSetModelGraphMiddleware,
                 unregisterModulesOnLogoutMiddleware
             ),
-            addCustomSagas(ReloadNotificationSaga, LoadModelGraphSaga),
-            addDataHandlers(new PieChartDataLoader())
+            addCustomSagas(ReloadNotificationSaga, FocusHandlingSaga, LoadModelGraphSaga),
+            addDataHandlers(new PieChartDataLoader()),
+            addProgressIndicator(["CONTENT"], "CustomContactForm", FocusingProgressIndicator)
         )
     )(initialConfig);
 

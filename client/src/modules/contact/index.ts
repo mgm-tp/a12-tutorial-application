@@ -32,12 +32,14 @@
 
 import type { Module, View } from "@com.mgmtp.a12.client/client-core";
 
+import { withFocusTarget } from "../../focus/FocusTarget";
+
 import HighlightedDateOverview from "./components/HighlightedDateOverview";
 import CustomContactForm from "./components/CustomContactForm";
 
 const VIEWS: { [name: string]: View.ViewComponent | undefined } = {
-    HighlightedDateOverview,
-    CustomContactForm
+    HighlightedDateOverview: withFocusTarget(HighlightedDateOverview),
+    CustomContactForm: withFocusTarget(CustomContactForm)
 };
 
 function viewComponentProvider(name: string) {
