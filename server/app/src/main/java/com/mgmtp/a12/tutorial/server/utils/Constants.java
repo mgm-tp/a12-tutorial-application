@@ -56,6 +56,10 @@ public final class Constants {
     public static final String CONTACT_ADDRESS_PATH = "/Contact/Address";
     public static final String CONTACT_ADDRESS_FIELD_POINTER_PATTERN = "/Contact[1]/Address[%s]/%s[1]";
 
+    public static final String COMPANY_NAME_PATH = "/Company/Name";
+    public static final String COMPANY_CONTACT_RELATIONSHIP_MODEL = "CompanyContact_Re";
+    public static final String COMPANY_ROLE = "Company";
+
     public static final String CONTACT_CHANGED_PROPERTY_PATH =
             "/Contact/HistoryInfo/ChangeHistory/ChangeDetails/ChangedProperty";
 

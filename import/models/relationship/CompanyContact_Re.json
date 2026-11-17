@@ -1,0 +1,91 @@
+{
+  "header": {
+    "id": "CompanyContact_Re",
+    "modelType": "relationship",
+    "modelVersion": "4.0.0",
+    "locales": [
+      {
+        "code": "en"
+      },
+      {
+        "code": "de"
+      }
+    ],
+    "labels": [],
+    "annotations": [
+      {
+        "name": "roles",
+        "value": "user"
+      }
+    ],
+    "modelReferences": [
+      {
+        "purpose": "Document model",
+        "modelType": "document",
+        "alias": "Company",
+        "reference": "Company_Dc"
+      },
+      {
+        "purpose": "Document model",
+        "modelType": "document",
+        "alias": "Contact",
+        "reference": "Contact_Dc"
+      }
+    ]
+  },
+  "content": {
+    "duplicatesAllowed": false,
+    "entityCharacteristics": [
+      {
+        "ordered": false,
+        "role": "Company",
+        "documentModel": "Company_Dc",
+        "labels": [
+          {
+            "locale": "en",
+            "text": "Company"
+          },
+          {
+            "locale": "de",
+            "text": "Firma"
+          }
+        ],
+        "linkConstraints": {
+          "multiplicity": {
+            "unbounded": false,
+            "upperLimit": 1
+          }
+        }
+      },
+      {
+        "ordered": false,
+        "role": "Contact",
+        "documentModel": "Contact_Dc",
+        "labels": [
+          {
+            "locale": "en",
+            "text": "Contact"
+          },
+          {
+            "locale": "de",
+            "text": "Kontakt"
+          }
+        ],
+        "linkConstraints": {
+          "multiplicity": {
+            "unbounded": true,
+            "upperLimit": null
+          }
+        }
+      }
+    ],
+    "labels": [
+      {
+        "locale": "en"
+      },
+      {
+        "locale": "de"
+      }
+    ]
+  }
+}

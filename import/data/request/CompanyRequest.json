@@ -1,0 +1,399 @@
+[
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_DOCUMENT",
+    "id": "AddCompany1",
+    "params": {
+      "document": {
+        "Company": {
+          "Name": "Northwind Traders",
+          "City": "Hamburg"
+        }
+      },
+      "documentModelName": "Company_Dc",
+      "locale": "en"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_DOCUMENT",
+    "id": "AddCompany2",
+    "params": {
+      "document": {
+        "Company": {
+          "Name": "Contoso Ltd.",
+          "City": "London"
+        }
+      },
+      "documentModelName": "Company_Dc",
+      "locale": "en"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_DOCUMENT",
+    "id": "AddCompanyContact1",
+    "params": {
+      "document": {
+        "Contact": {
+          "PersonalData": {
+            "FirstName": "Anna",
+            "LastName": "Becker",
+            "EmailAddress": "anna.becker@example.com",
+            "Nationality": "German",
+            "Gender": "FEMALE",
+            "CustomerType": "vip"
+          },
+          "HistoryInfo": {
+            "CreatedBy": "admin",
+            "CreatedAt": "2026-11-17T09:00:00"
+          }
+        }
+      },
+      "documentModelName": "Contact_Dc",
+      "locale": "en"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_DOCUMENT",
+    "id": "AddCompanyContact2",
+    "params": {
+      "document": {
+        "Contact": {
+          "PersonalData": {
+            "FirstName": "Lukas",
+            "LastName": "Wagner",
+            "EmailAddress": "lukas.wagner@example.com",
+            "Nationality": "German",
+            "Gender": "MALE",
+            "CustomerType": "lead"
+          },
+          "HistoryInfo": {
+            "CreatedBy": "admin",
+            "CreatedAt": "2026-11-17T09:00:00"
+          }
+        }
+      },
+      "documentModelName": "Contact_Dc",
+      "locale": "en"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_DOCUMENT",
+    "id": "AddCompanyContact3",
+    "params": {
+      "document": {
+        "Contact": {
+          "PersonalData": {
+            "FirstName": "Sofia",
+            "LastName": "Rossi",
+            "EmailAddress": "sofia.rossi@example.com",
+            "Nationality": "Italian",
+            "Gender": "FEMALE",
+            "CustomerType": "lead"
+          },
+          "HistoryInfo": {
+            "CreatedBy": "admin",
+            "CreatedAt": "2026-11-17T09:00:00"
+          }
+        }
+      },
+      "documentModelName": "Contact_Dc",
+      "locale": "en"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_DOCUMENT",
+    "id": "AddCompanyContact4",
+    "params": {
+      "document": {
+        "Contact": {
+          "PersonalData": {
+            "FirstName": "Jonas",
+            "LastName": "Fischer",
+            "EmailAddress": "jonas.fischer@example.com",
+            "Nationality": "German",
+            "Gender": "MALE",
+            "CustomerType": "partner"
+          },
+          "HistoryInfo": {
+            "CreatedBy": "admin",
+            "CreatedAt": "2026-11-17T09:00:00"
+          }
+        }
+      },
+      "documentModelName": "Contact_Dc",
+      "locale": "en"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_DOCUMENT",
+    "id": "AddCompanyContact5",
+    "params": {
+      "document": {
+        "Contact": {
+          "PersonalData": {
+            "FirstName": "Emily",
+            "LastName": "Clarke",
+            "EmailAddress": "emily.clarke@example.com",
+            "Nationality": "British",
+            "Gender": "FEMALE",
+            "CustomerType": "vip"
+          },
+          "HistoryInfo": {
+            "CreatedBy": "admin",
+            "CreatedAt": "2026-11-17T09:00:00"
+          }
+        }
+      },
+      "documentModelName": "Contact_Dc",
+      "locale": "en"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_DOCUMENT",
+    "id": "AddCompanyContact6",
+    "params": {
+      "document": {
+        "Contact": {
+          "PersonalData": {
+            "FirstName": "Oliver",
+            "LastName": "Hughes",
+            "EmailAddress": "oliver.hughes@example.com",
+            "Nationality": "British",
+            "Gender": "MALE",
+            "CustomerType": "inactive"
+          },
+          "HistoryInfo": {
+            "CreatedBy": "admin",
+            "CreatedAt": "2026-11-17T09:00:00"
+          }
+        }
+      },
+      "documentModelName": "Contact_Dc",
+      "locale": "en"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_DOCUMENT",
+    "id": "AddCompanyContact7",
+    "params": {
+      "document": {
+        "Contact": {
+          "PersonalData": {
+            "FirstName": "Amelia",
+            "LastName": "Wright",
+            "EmailAddress": "amelia.wright@example.com",
+            "Nationality": "British",
+            "Gender": "FEMALE",
+            "CustomerType": "vip"
+          },
+          "HistoryInfo": {
+            "CreatedBy": "admin",
+            "CreatedAt": "2026-11-17T09:00:00"
+          }
+        }
+      },
+      "documentModelName": "Contact_Dc",
+      "locale": "en"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_DOCUMENT",
+    "id": "AddCompanyContact8",
+    "params": {
+      "document": {
+        "Contact": {
+          "PersonalData": {
+            "FirstName": "Max",
+            "LastName": "Hoffmann",
+            "EmailAddress": "max.hoffmann@example.com",
+            "Nationality": "German",
+            "Gender": "MALE"
+          },
+          "HistoryInfo": {
+            "CreatedBy": "admin",
+            "CreatedAt": "2026-11-17T09:00:00"
+          }
+        }
+      },
+      "documentModelName": "Contact_Dc",
+      "locale": "en"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_LINK",
+    "id": "AddCompanyContactLink1",
+    "params": {
+      "linkDescriptor": {
+        "relationshipModel": "CompanyContact_Re",
+        "entities": [
+          {
+            "role": "Company",
+            "docRef": "#{#AddCompany1.metadata.docRef}"
+          },
+          {
+            "role": "Contact",
+            "docRef": "#{#AddCompanyContact1.metadata.docRef}"
+          }
+        ],
+        "position": "TOP"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_LINK",
+    "id": "AddCompanyContactLink2",
+    "params": {
+      "linkDescriptor": {
+        "relationshipModel": "CompanyContact_Re",
+        "entities": [
+          {
+            "role": "Company",
+            "docRef": "#{#AddCompany1.metadata.docRef}"
+          },
+          {
+            "role": "Contact",
+            "docRef": "#{#AddCompanyContact2.metadata.docRef}"
+          }
+        ],
+        "position": "TOP"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_LINK",
+    "id": "AddCompanyContactLink3",
+    "params": {
+      "linkDescriptor": {
+        "relationshipModel": "CompanyContact_Re",
+        "entities": [
+          {
+            "role": "Company",
+            "docRef": "#{#AddCompany1.metadata.docRef}"
+          },
+          {
+            "role": "Contact",
+            "docRef": "#{#AddCompanyContact3.metadata.docRef}"
+          }
+        ],
+        "position": "TOP"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_LINK",
+    "id": "AddCompanyContactLink4",
+    "params": {
+      "linkDescriptor": {
+        "relationshipModel": "CompanyContact_Re",
+        "entities": [
+          {
+            "role": "Company",
+            "docRef": "#{#AddCompany1.metadata.docRef}"
+          },
+          {
+            "role": "Contact",
+            "docRef": "#{#AddCompanyContact4.metadata.docRef}"
+          }
+        ],
+        "position": "TOP"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_LINK",
+    "id": "AddCompanyContactLink5",
+    "params": {
+      "linkDescriptor": {
+        "relationshipModel": "CompanyContact_Re",
+        "entities": [
+          {
+            "role": "Company",
+            "docRef": "#{#AddCompany2.metadata.docRef}"
+          },
+          {
+            "role": "Contact",
+            "docRef": "#{#AddCompanyContact5.metadata.docRef}"
+          }
+        ],
+        "position": "TOP"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_LINK",
+    "id": "AddCompanyContactLink6",
+    "params": {
+      "linkDescriptor": {
+        "relationshipModel": "CompanyContact_Re",
+        "entities": [
+          {
+            "role": "Company",
+            "docRef": "#{#AddCompany2.metadata.docRef}"
+          },
+          {
+            "role": "Contact",
+            "docRef": "#{#AddCompanyContact6.metadata.docRef}"
+          }
+        ],
+        "position": "TOP"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_LINK",
+    "id": "AddCompanyContactLink7",
+    "params": {
+      "linkDescriptor": {
+        "relationshipModel": "CompanyContact_Re",
+        "entities": [
+          {
+            "role": "Company",
+            "docRef": "#{#AddCompany2.metadata.docRef}"
+          },
+          {
+            "role": "Contact",
+            "docRef": "#{#AddCompanyContact7.metadata.docRef}"
+          }
+        ],
+        "position": "TOP"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "ADD_LINK",
+    "id": "AddCompanyContactLink8",
+    "params": {
+      "linkDescriptor": {
+        "relationshipModel": "CompanyContact_Re",
+        "entities": [
+          {
+            "role": "Company",
+            "docRef": "#{#AddCompany1.metadata.docRef}"
+          },
+          {
+            "role": "Contact",
+            "docRef": "#{#AddCompanyContact8.metadata.docRef}"
+          }
+        ],
+        "position": "TOP"
+      }
+    }
+  }
+]
